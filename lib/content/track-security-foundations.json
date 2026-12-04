@@ -5,6 +5,11 @@
     "summary": "Define the thing you are protecting, and learn the four ways credentials actually escape in practice.",
     "blocks": [
       {
+        "type": "video",
+        "youtubeId": "rncrpIZGGiA",
+        "title": "What a secret is, and why secrets leak"
+      },
+      {
         "type": "prose",
         "text": "A secret is any value whose confidentiality is what makes it useful. An API key, a database password, a private key, a session token. The moment someone else knows it, it stops working as a control. Crucially, it keeps working as a credential."
       },

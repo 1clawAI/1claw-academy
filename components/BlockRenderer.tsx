@@ -24,6 +24,24 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
             <CodeBlock key={i} code={b.code} lang={b.lang} caption={b.caption} />
           );
 
+        if (b.type === "video")
+          return (
+            <div
+              key={i}
+              className="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--border)] bg-black"
+            >
+              <iframe
+                className="absolute inset-0 h-full w-full"
+                src={`https://www.youtube-nocookie.com/embed/${b.youtubeId}?rel=0`}
+                title={b.title}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          );
+
         if (b.type === "scenario")
           return (
             <ScenarioExercise

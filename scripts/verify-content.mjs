@@ -79,6 +79,7 @@ const BLOCK_TYPES = new Set([
   "callout",
   "audit",
   "scenario",
+  "video",
 ]);
 const CIRCLES = new Set([
   "private-data",
@@ -104,6 +105,10 @@ for (const l of lessons) {
         if ("code" in st && !st.code?.trim())
           fail(ref(l), `step has an empty code block: "${st.text?.slice(0, 40)}"`);
       }
+    if (b.type === "video" && !/^[A-Za-z0-9_-]{11}$/.test(b.youtubeId ?? ""))
+      fail(ref(l), "video block needs an 11-character youtubeId");
+    if (b.type === "video" && !b.title?.trim())
+      fail(ref(l), "video block needs a title");
     if (b.type === "code" && !b.code?.trim())
       fail(ref(l), "empty code block");
     if (b.type === "scenario") {
