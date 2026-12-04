@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site";
+import { COURSE_CONTEXT, SITE_URL, metaDescription } from "@/lib/site";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { tracks, getTrack } from "@/lib/curriculum";
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!t) return { title: "Not found · 1Claw Academy" };
   return {
     title: `${t.title} · 1Claw Academy`,
-    description: `${t.tagline} By the end you'll be able to ${t.outcome}`,
+    description: metaDescription(`${t.tagline} By the end you'll be able to ${t.outcome}`, COURSE_CONTEXT),
     alternates: { canonical: `${SITE_URL}/learn/${t.id}` },
   };
 }

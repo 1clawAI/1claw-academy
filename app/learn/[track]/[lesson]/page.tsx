@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site";
+import { COURSE_CONTEXT, SITE_URL, metaDescription } from "@/lib/site";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -24,7 +24,10 @@ export async function generateMetadata({
   if (!l) return { title: "Not found · 1Claw Academy" };
   return {
     title: `${l.title} · 1Claw Academy`,
-    description: l.summary,
+    description: metaDescription(
+      l.summary,
+      `A lesson in the ${getTrack(track)?.title ?? "1Claw Academy"} track. ${COURSE_CONTEXT}`,
+    ),
     alternates: { canonical: `${SITE_URL}/learn/${track}/${lesson}` },
   };
 }

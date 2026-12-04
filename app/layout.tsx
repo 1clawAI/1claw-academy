@@ -26,7 +26,7 @@ const bakbak = Bakbak_One({
 export const metadata: Metadata = {
   title: "1Claw Academy: A course on AI security",
   description:
-    "An interactive course on securing AI agents: cryptography and access-control foundations, the agent threat model (prompt injection, the lethal trifecta, OWASP ASI01-10), then hands-on defences built with 1Claw.",
+    "A free, hands-on course on securing AI agents: access-control foundations, the agent threat model and prompt injection, then defences built with 1Claw.",
   // Origin plus base path, with the trailing slash so relative URLs resolve
   // under /academy. Canonicals are set absolute per page anyway.
   metadataBase: new URL(`${SITE_URL}/`),
