@@ -112,7 +112,7 @@ export function OgCard({
       <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
         <div style={{ display: "flex", width: 44, height: 3, background: accent }} />
         <div style={{ display: "flex", fontSize: 22, color: MUTED }}>
-          academy.1claw.co
+          1claw.co/academy
         </div>
       </div>
     </div>

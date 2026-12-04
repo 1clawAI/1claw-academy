@@ -1,8 +1,9 @@
+import { SITE_URL } from "@/lib/site";
 import { tracks, totalLessons, totalQuestions } from "@/lib/curriculum";
 
 export const dynamic = "force-static";
 
-const BASE = "https://academy.1claw.co";
+const BASE = SITE_URL;
 
 function buildLlmsTxt(): string {
   const labs = tracks.reduce(

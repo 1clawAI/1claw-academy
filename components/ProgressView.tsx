@@ -52,7 +52,7 @@ export function ProgressView() {
     const text = [
       `I completed 1Claw Academy: all ${totalLessons} lessons across ${tracks.length} tracks.`,
       `${totalQuestions} quiz questions · ${totalLabs} hands-on labs · ${quizAccuracy}% quiz accuracy.`,
-      "🏆 1Claw Rockstar — https://academy.1claw.co",
+      "🏆 1Claw Rockstar — https://1claw.co/academy",
     ].join("\n");
     try {
       await navigator.clipboard.writeText(text);

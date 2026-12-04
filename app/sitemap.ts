@@ -1,7 +1,8 @@
+import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 import { tracks } from "@/lib/curriculum";
 
-const BASE = "https://academy.1claw.co";
+const BASE = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const trackPages = tracks.map((t) => ({
