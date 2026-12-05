@@ -334,6 +334,12 @@
     "summary": "Separate the key that proves identity from the key that verifies it, and see why signing is not encryption.",
     "blocks": [
       {
+        "type": "video",
+        "youtubeId": "HubCKA5f8Xc",
+        "title": "Public-key cryptography and digital signatures",
+        "publishAt": "2026-12-07T13:00:00-06:00"
+      },
+      {
         "type": "prose",
         "text": "Symmetric encryption needs both parties to share a key. Public-key cryptography breaks that requirement with a mathematically linked pair: a private key you keep, and a public key you hand out freely."
       },
