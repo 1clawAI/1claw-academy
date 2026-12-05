@@ -100,6 +100,12 @@
     "summary": "Understand why systems wrap a data key with a key-encryption key instead of encrypting everything with one master key.",
     "blocks": [
       {
+        "type": "video",
+        "youtubeId": "0VzEO4ahStM",
+        "title": "Symmetric encryption and the envelope pattern",
+        "publishAt": "2026-12-05T13:00:00-06:00"
+      },
+      {
         "type": "prose",
         "text": "Symmetric encryption uses one key to both encrypt and decrypt. It is fast and well understood. The hard part was never the algorithm; it is what you do with the key."
       },

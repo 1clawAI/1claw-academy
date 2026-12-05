@@ -2,6 +2,7 @@ import type { Block } from "@/lib/types";
 import { CodeBlock } from "./CodeBlock";
 import { TrifectaAudit } from "./TrifectaAudit";
 import { ScenarioExercise } from "./ScenarioExercise";
+import { VideoEmbed } from "./VideoEmbed";
 import { Icon, type IconName } from "./Icon";
 
 const calloutStyle: Record<
@@ -26,20 +27,12 @@ export function BlockRenderer({ blocks }: { blocks: Block[] }) {
 
         if (b.type === "video")
           return (
-            <div
+            <VideoEmbed
               key={i}
-              className="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--border)] bg-black"
-            >
-              <iframe
-                className="absolute inset-0 h-full w-full"
-                src={`https://www.youtube-nocookie.com/embed/${b.youtubeId}?rel=0`}
-                title={b.title}
-                loading="lazy"
-                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
+              youtubeId={b.youtubeId}
+              title={b.title}
+              publishAt={b.publishAt}
+            />
           );
 
         if (b.type === "scenario")

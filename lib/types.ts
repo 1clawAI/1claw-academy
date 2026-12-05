@@ -29,8 +29,11 @@ export type Block =
   | { type: "steps"; steps: Step[] }
   | { type: "code"; lang?: string; code: string; caption?: string }
   | { type: "callout"; variant: "info" | "tip" | "warn"; text: string }
-  /** A YouTube video, embedded via youtube-nocookie.com. */
-  | { type: "video"; youtubeId: string; title: string }
+  /**
+   * A YouTube video, embedded via youtube-nocookie.com. `publishAt` (ISO 8601
+   * with offset) hides it until that moment, for scheduled releases.
+   */
+  | { type: "video"; youtubeId: string; title: string; publishAt?: string }
   | {
       type: "scenario";
       situation: string;

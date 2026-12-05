@@ -109,6 +109,12 @@ for (const l of lessons) {
       fail(ref(l), "video block needs an 11-character youtubeId");
     if (b.type === "video" && !b.title?.trim())
       fail(ref(l), "video block needs a title");
+    if (
+      b.type === "video" &&
+      b.publishAt !== undefined &&
+      !(/(Z|[+-]\d\d:\d\d)$/.test(b.publishAt) && !isNaN(Date.parse(b.publishAt)))
+    )
+      fail(ref(l), "video publishAt must be ISO 8601 with a timezone offset");
     if (b.type === "code" && !b.code?.trim())
       fail(ref(l), "empty code block");
     if (b.type === "scenario") {
