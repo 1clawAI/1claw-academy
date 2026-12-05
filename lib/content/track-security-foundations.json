@@ -197,6 +197,12 @@
     "summary": "Do the KEK and DEK dance yourself with openssl, then destroy a key and watch the data become unreadable.",
     "blocks": [
       {
+        "type": "video",
+        "youtubeId": "8G1ymRLsAhA",
+        "title": "Lab: build envelope encryption by hand",
+        "publishAt": "2026-12-06T13:00:00-06:00"
+      },
+      {
         "type": "prose",
         "text": "The previous lesson described envelope encryption. Ten minutes with openssl makes it concrete, and nothing here needs an account, a network, or 1Claw. Everything happens in a scratch directory you delete afterwards."
       },
