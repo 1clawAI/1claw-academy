@@ -1,5 +1,6 @@
 import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, Geist_Mono, Bakbak_One } from "next/font/google";
 import "./globals.css";
 import { ProgressProvider } from "@/lib/progress";
@@ -33,11 +34,14 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // The per-request nonce from proxy.ts. Reading it also makes every page
+  // render per request, which a nonce requires.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html
       lang="en"
@@ -45,7 +49,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${bakbak.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col">
         <ProgressProvider>
