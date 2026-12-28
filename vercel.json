@@ -2,17 +2,13 @@
   "redirects": [
     {
       "source": "/",
+      "has": [{ "type": "host", "value": "academy\\.1claw\\.(co|xyz|dev)" }],
       "destination": "https://1claw.co/academy",
       "permanent": true
     },
     {
       "source": "/:path+",
-      "has": [
-        {
-          "type": "host",
-          "value": "academy.1claw.co"
-        }
-      ],
+      "has": [{ "type": "host", "value": "academy\\.1claw\\.(co|xyz|dev)" }],
       "destination": "https://1claw.co/academy/:path+",
       "permanent": true
     }
